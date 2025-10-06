@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery🎉</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(135deg, #a8edea, #fed6e3, #fbc2eb, #a1c4fd);
+      font-family: 'Poppins', sans-serif;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #ff4d94;
+      margin-bottom: 30px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .back-btn {
+      padding: 10px 20px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 12px;
+      background: #6c63ff;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 20;
+    }
+    .back-btn:hover { background: #5348c7; }
+
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(45deg, #ff7eb3, #ff4d94);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      z-index: 30;
+      font-size: 1.2rem;
+    }
+    .music-btn:hover { transform: scale(1.1); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 60px;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .photo-card:hover img {
+      transform: scale(1.1) rotate(-2deg);
+      box-shadow: 0 6px 15px rgba(255,77,148,0.6);
+    }
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      background: rgba(0,0,0,0.5);
+      padding: 5px 0;
+      opacity: 0;
+      transition: 0.3s;
+    }
+    .photo-card:hover .photo-caption {
+      opacity: 1;
+    }
+
+    /* Lightbox modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      animation: fadeIn 0.3s ease;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 70%;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+      animation: popUp 0.3s ease;
+    }
+    .close-lightbox {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      background: #ff7eb3;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .close-lightbox:hover { background: #ff4d94; }
+
+    #download-btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      background: #6c63ff;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    #download-btn:hover { background: #5348c7; }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="back-btn" onclick="goBack()">⬅</button>
+  <button class="music-btn" id="music-btn" onclick="toggleMusic()">🔊</button>
+
+  <h1>📷 Biboy's Gallery</h1>
+
+  <div class="grid" id="photoGrid"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <img id="lightbox-img" src="" alt="Foto Besar" />
+    <button class="close-lightbox" onclick="closeLightbox()">Tutup</button>
+    <a id="download-btn" href="" download>⬇ Download Foto</a>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    const photoList = [
+      { src: "assets/1.jpg", caption: "pap untuk aku katanya, ganteng cekalii" },
+      { src: "assets/2.jpg", caption: "yang ini abis gym, woahh gaharnyaa" },
+      { src: "assets/3.jpg", caption: "senyum rosblokk" },
+      { src: "assets/4.jpg", caption: "pap juga untuk akuu" },
+      { src: "assets/5.jpg", caption: "ini agyy vc sama akuu" },
+      { src: "assets/6.jpg", caption: "mbull ku monyongg" },
+      { src: "assets/7.jpg", caption: "mbull ku ompongg hihihi" },
+      { src: "assets/8.jpg", caption: "mbul ku jadi pa hajii" },
+      { src: "assets/9.jpg", caption: "cayangkuu agyy cakit ninu ninu" },
+      { src: "assets/10.jpg", caption: "okee boss, ini foto di malaysia" },
+      { src: "assets/11.jpeg", caption: "senyum terpaksa iwww" },
+      { src: "assets/12.jpeg", caption: "pamer cutting niee bosss" },
+      { src: "assets/13.jpeg", caption: "pap agyyy untuk akuu" },
+      { src: "assets/14.jpeg", caption: "pap gahar untuk aku tapii pakai pinkyy aww" },
+      { src: "assets/15.jpeg", caption: "ppp mewingg" },
+      { src: "assets/16.jpeg", caption: "mantapp bos kuu abis gym niii" },
+      { src: "assets/17.jpeg", caption: "pap untuk akuu agyy, berbaju kuning menterengg" },
+      { src: "assets/18.jpeg", caption: "kesukaan akuu rorrr" },
+      { src: "assets/19.jpeg", caption: "ini tidak ada smile karena cibukk kerjaa, pucinggg katanya" },
+      { src: "assets/20.jpeg", caption: "pap baru hari ini, masihh fresh aku sangat sukaaa" }
+    ];
+
+    const grid = document.getElementById('photoGrid');
+    photoList.forEach(photo => {
+      const div = document.createElement('div');
+      div.className = 'photo-card';
+      div.innerHTML = `
+        <img src="${photo.src}" alt="${photo.caption}" onclick="openLightbox(this, '${photo.caption}')">
+        <div class="photo-caption">${photo.caption}</div>
+      `;
+      grid.appendChild(div);
+    });
+
+    function goBack() { window.location.href = "index.html"; }
+
+    function openLightbox(img, caption) {
+      const lightbox = document.getElementById("lightbox");
+      document.getElementById("lightbox-img").src = img.src;
+      document.getElementById("download-btn").href = img.src;
+      lightbox.style.display = "flex";
+      launchConfetti();
+    }
+
+    function closeLightbox() { document.getElementById("lightbox").style.display = "none"; }
+
+    document.getElementById("lightbox").onclick = function(e) {
+      if(e.target.id === "lightbox") closeLightbox();
+    }
+
+    function launchConfetti() {
+      const duration = 3 * 1000;
+      const end = Date.now() + duration;
+      (function frame() {
+        confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d94','#6c63ff','#63cdda'] });
+        confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4d94','#6c63ff','#63cdda'] });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      }());
+    }
+
+    // === AUDIO MUSIC SETUP ===
+    const music = new Audio("music/Happy Birthday To You - THE KIBOOMERS Birthday Party Song for Kids.mp3");
+    music.loop = true;
+    let isPlaying = false;
+
+    // Toggle musik manual
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+        document.getElementById('music-btn').textContent = "🔇";
+      } else {
+        music.play();
+        isPlaying = true;
+        document.getElementById('music-btn').textContent = "🔊";
+      }
+    }
+
+    // Start musik saat user klik halaman pertama kali (karena browser blok autoplay)
+    function initMusicOnUserGesture() {
+      if (!isPlaying) {
+        music.play().then(() => {
+          isPlaying = true;
+          document.getElementById('music-btn').textContent = "🔊";
+        }).catch(() => {
+          // Jika autoplay diblokir, tetap diam
+        });
+      }
+      // Hapus event listener setelah dipanggil sekali
+      window.removeEventListener('click', initMusicOnUserGesture);
+    }
+
+    window.addEventListener('click', initMusicOnUserGesture);
+
+  </script>
+</body>
+</html>

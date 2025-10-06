@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wishes 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(135deg, #fddb92, #d1fdff, #ffe0f0, #ffd1ff);
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #ff4d94;
+      margin: 80px 0 40px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      border-radius: 15px;
+      padding: 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: transform 0.4s, box-shadow 0.4s, background 0.4s;
+      color: white;
+      font-weight: bold;
+    }
+
+    .card:hover {
+      transform: scale(1.08) rotate(-2deg);
+      box-shadow: 0 8px 20px rgba(255,77,148,0.5);
+      background: linear-gradient(135deg, #f6d365, #fda085);
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: #6c63ff;
+      color: white;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      z-index: 20;
+    }
+
+    .back-btn:hover { background: #5348c7; }
+
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(45deg, #ff7eb3, #ff4d94);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      z-index: 30;
+      font-size: 1.2rem;
+    }
+    .music-btn:hover { transform: scale(1.1); }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #fddb92, #d1fdff);
+      padding: 25px;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 400px;
+      width: 80%;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      animation: popUp 0.4s ease;
+      position: relative;
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+    .modal h2 {
+      font-size: 1.4rem;
+      color: #ff4d94;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 1rem;
+      color: #444;
+      margin-bottom: 12px;
+    }
+
+    .close-btn, .nav-btn {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 12px;
+      background: #ff7eb3;
+      color: white;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 0 4px;
+    }
+
+    .close-btn:hover, .nav-btn:hover { background: #ff4d94; }
+
+    #confetti-canvas {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      pointer-events:none;
+      z-index:999;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="back-btn">⬅</a>
+  <button class="music-btn" id="music-btn" onclick="toggleMusic()">🔊</button>
+
+  <h1>💌 yippiee yeayy, cubaiyatt satu satu wish nya 🎂</h1>
+
+  <div class="grid">
+    <!-- Cards 1 - 15 -->
+    <div class="card" onclick="showMessage(1)">Wishes 1</div>
+    <div class="card" onclick="showMessage(2)">Wishes 2</div>
+    <div class="card" onclick="showMessage(3)">Wishes 3</div>
+    <div class="card" onclick="showMessage(4)">Wishes 4</div>
+    <div class="card" onclick="showMessage(5)">Wishes 5</div>
+    <div class="card" onclick="showMessage(6)">Wishes 6</div>
+    <div class="card" onclick="showMessage(7)">Wishes 7</div>
+    <div class="card" onclick="showMessage(8)">Wishes 8</div>
+    <div class="card" onclick="showMessage(9)">Wishes 9</div>
+    <div class="card" onclick="showMessage(10)">Wishes 10</div>
+    <div class="card" onclick="showMessage(11)">Wishes 11</div>
+    <div class="card" onclick="showMessage(12)">Wishes 12</div>
+    <div class="card" onclick="showMessage(13)">Wishes 13</div>
+    <div class="card" onclick="showMessage(14)">Wishes 14</div>
+    <div class="card" onclick="showMessage(15)">Wishes 15</div>
+  </div>
+
+  <!-- Modal -->
+  <div id="myModal" class="modal">
+    <div class="modal-content">
+      <h2 id="modal-name"></h2>
+      <p id="modal-message"></p>
+      <div style="margin-bottom: 12px;">
+        <button class="nav-btn" onclick="prevMessage()">⏮ Sebelumnya</button>
+        <button class="nav-btn" onclick="nextMessage()">⏭ Berikutnya</button>
+      </div>
+      <button class="close-btn" onclick="closeModal()">Tutup</button>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    const messages = [
+      { name: "From Abyy", text: "semoga om boy kedepanya lebih baik lagi..." },
+      { name: "From Bubby", text: "HAPPY BIRTHDAY BANG MEZOO..." },
+      { name: "From Candy", text: "i wish om mezoo lebihh seruu lagii..." },
+      { name: "From Ayi", text: "MEZOOOOOO HAPPY BIRTHDAY TO YOUU..." },
+      { name: "From Xavizha", text: "happy birthday mezogalion, semakin sukses..." },
+      { name: "From Marvel", text: "Hdb my big bro, all the best wishes for u..." },
+      { name: "From Abe Punch", text: "SANAH ELWAH BUAT TUAN ABE SADO KITA..." },
+      { name: "From Smokey", text: "Selamat ulang tahun, tetap semangat!..." },
+      { name: "From Hann", text: "semoga panjang umur yaa omm sehat selalu..." },
+      { name: "From Sale", text: "SEMOGA PANJANG UMUR DAN BANYAK REZEKI..." },
+      { name: "From Septy", text: "Happy Birthday mezo, semoga panjang umur..." },
+      { name: "From Cariz", text: "Happy Birthday kakak ipar, wish u all the best..." },
+      { name: "From Noel", text: "semoga rezekinya makin lancar..." },
+      { name: "From Jangkis", text: "habede bang mezo, wish u all the best ya" },
+      { name: "From Kay", text: "HBD BANG MEJO YG BAIK HATII, panjang umur ya bg..." }
+    ];
+
+    let currentIndex = 0;
+
+    function showMessage(i) {
+      currentIndex = i - 1;
+      const modal = document.getElementById("myModal");
+      document.getElementById("modal-name").innerText = messages[currentIndex].name;
+      document.getElementById("modal-message").innerText = messages[currentIndex].text;
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("myModal").style.display = "none";
+    }
+
+    function prevMessage() {
+      currentIndex = (currentIndex - 1 + messages.length) % messages.length;
+      showMessage(currentIndex + 1);
+    }
+
+    function nextMessage() {
+      currentIndex = (currentIndex + 1) % messages.length;
+      showMessage(currentIndex + 1);
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("myModal");
+      if (event.target === modal) closeModal();
+    }
+
+    // === MUSIC HANDLING ===
+    const music = new Audio("music/Happy Birthday To You - THE KIBOOMERS Birthday Party Song for Kids.mp3");
+    music.loop = true;
+    let isPlaying = false;
+
+    // Fungsi toggle tombol musik manual
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+        document.getElementById("music-btn").innerText = "🔇";
+      } else {
+        music.play();
+        isPlaying = true;
+        document.getElementById("music-btn").innerText = "🔊";
+      }
+    }
+
+    // Auto start saat klik pertama di halaman
+    document.addEventListener("DOMContentLoaded", () => {
+      function autoPlayMusic() {
+        if (!isPlaying) {
+          music.play();
+          isPlaying = true;
+          document.getElementById("music-btn").innerText = "🔊";
+        }
+        document.body.removeEventListener("click", autoPlayMusic);
+      }
+      document.body.addEventListener("click", autoPlayMusic);
+    });
+
+    // === CONFETTI ===
+    function launchConfetti() {
+      confetti({
+        particleCount: 40,
+        spread: 120,
+        origin: { y: 0.6 },
+        zIndex: 999
+      });
+    }
+    setInterval(launchConfetti, 5000);
+  </script>
+</body>
+</html>

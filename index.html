@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎂 Happy Birthday Biboyyyyy! 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #a8edea, #fed6e3, #fbc2eb, #a1c4fd);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: bold;
+      color: #ff4d94;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px #ff7eb3, 0 0 20px #ff4d94, 0 0 30px #ff1493;
+      animation: pulse 2s infinite;
+    }
+
+    .btn {
+      padding: 15px 40px;
+      border: none;
+      border-radius: 15px;
+      margin: 10px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: 0.3s;
+      color: white;
+      z-index: 10;
+      position: relative;
+      font-weight: 600;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+    .btn:hover { transform: scale(1.08); }
+
+    .special-btn { background: linear-gradient(45deg, #6c63ff, #a18cff); }
+    .main-btn { background: linear-gradient(45deg, #ff7eb3, #ff4d94); }
+    .photo-btn { background: linear-gradient(45deg, #63cdda, #0097a7); }
+
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(45deg, #ff7eb3, #ff4d94);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      z-index: 20;
+      font-size: 1.2rem;
+    }
+    .music-btn:hover { transform: scale(1.1); }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    #specialModal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+    }
+    #specialModal .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 500px;
+      width: 80%;
+      animation: fadeIn 0.8s ease;
+    }
+    #specialModal h2 {
+      font-size: 2rem;
+      color: #ff4d94;
+      margin-bottom: 15px;
+      animation: pulse 2s infinite;
+    }
+    #specialModal p {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 20px;
+    }
+    #specialModal button {
+      padding:10px 20px;
+      border:none;
+      border-radius:12px;
+      background:#6c63ff;
+      color:white;
+      cursor:pointer;
+    }
+    #specialModal button:hover { background:#5348c7; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    #cake {
+      display: none;
+      position: absolute;
+      bottom: 30px;
+      width: 180px;
+      animation: bounce 1s infinite;
+      z-index: 10;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .balloon {
+      position: absolute;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      opacity: 0.8;
+      bottom: -100px;
+      animation: floatUp linear infinite;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg);}
+      100% { transform: translateY(-120vh) rotate(360deg);}
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎂 Happy Birthday Biboyyyyy! 🎉</h1>
+
+  <button class="btn special-btn" onclick="showSpecial()">✨ Special Wish ✨</button>
+  <button class="btn main-btn" onclick="location.href='wish.html'">💌 Wishes 💌</button>
+  <button class="btn photo-btn" onclick="location.href='picture.html'">📷 Gallery 📷</button>
+
+  <button class="music-btn" id="music-btn" onclick="toggleMusic()">🔊</button>
+
+  <img id="cake" src="cake.png" alt="Kue Ulang Tahun">
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    // === MUSIC HANDLING ===
+    const music = new Audio("music/Happy Birthday To You - THE KIBOOMERS Birthday Party Song for Kids.mp3");
+    music.loop = true;
+    let isPlaying = false;
+
+    // Fungsi toggle tombol musik manual
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+        document.getElementById("music-btn").innerText = "🔇";
+      } else {
+        music.play();
+        isPlaying = true;
+        document.getElementById("music-btn").innerText = "🔊";
+      }
+    }
+
+    // Auto start saat klik pertama di halaman
+    document.addEventListener("DOMContentLoaded", () => {
+      function autoPlayMusic() {
+        if (!isPlaying) {
+          music.play();
+          isPlaying = true;
+          document.getElementById("music-btn").innerText = "🔊";
+        }
+        document.body.removeEventListener("click", autoPlayMusic);
+      }
+      document.body.addEventListener("click", autoPlayMusic);
+    });
+
+    // === CONFETTI ===
+    function randomConfetti() {
+      confetti({
+        particleCount: 4,
+        startVelocity: 30,
+        spread: 360,
+        ticks: 80,
+        origin: { x: Math.random(), y: Math.random() - 0.2 }
+      });
+    }
+    setInterval(randomConfetti, 250);
+
+    function sideBursts() {
+      confetti({ particleCount: 200, angle: 60, spread: 60, origin: { x: 0, y: 1 } });
+      confetti({ particleCount: 200, angle: 120, spread: 60, origin: { x: 1, y: 1 } });
+    }
+    setInterval(sideBursts, 1500);
+
+    // === MODAL SPECIAL WISH ===
+    function showSpecial() {
+      document.getElementById("specialModal").style.display = "flex";
+      document.getElementById("cake").style.display = "block";
+      confetti({ particleCount: 200, spread: 120, origin: { y: 0.7 } });
+    }
+
+    function closeSpecial() {
+      document.getElementById("specialModal").style.display = "none";
+      document.getElementById("cake").style.display = "none";
+    }
+
+    window.onclick = function (e) {
+      const modal = document.getElementById("specialModal");
+      if (e.target === modal) closeSpecial();
+    };
+
+    // === BALLOONS ===
+    const colors = ['#ff4d94','#6c63ff','#63cdda','#ff7eb3','#fce4ec','#ffd166','#06d6a0'];
+    for (let i = 0; i < 12; i++) {
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      balloon.style.left = Math.random() * 90 + 'vw';
+      balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.animationDuration = (5 + Math.random() * 5) + 's';
+      document.body.appendChild(balloon);
+    }
+  </script>
+
+  <div id="specialModal">
+    <div class="modal-content">
+      <h2>🎂 Happy Birthday Biboyyyyy! 🎉</h2>
+      <p>selamat bertambah usia sayangg. aku berdoa kamu selalu sehat, panjang umur, sukses dan bahagia selalu. aku berdoa juga supaya kamu semakin dewasa, semakin pintar, semakin sayang dengan orang tua, adik adik kamu dan aku hehehe, kamu juga disayang sama orang orang sekitar kamu. aku berdoa di tahun ini semua impian, anganmu dan cita cita mu tercapai, tahun besok juga, pokonya sampai sukses lah. biboyy i love u, aku sayang sekali sama kamu 💖</p>
+      <button onclick="closeSpecial()">Tutup</button>
+    </div>
+  </div>
+</body>
+</html>
